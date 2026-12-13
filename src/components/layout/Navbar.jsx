@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
 import {
   UserRound,
@@ -107,15 +107,39 @@ function Navbar() {
             </div>
           </Link>
 
+          {/* Navigation Links */}
           <nav className="nav-links">
-            <Link to="/">Home</Link>
-            <Link to="/equipment">Equipment</Link>
-            <Link to="/laboratories">Laboratories</Link>
-            <Link to="/software">Software</Link>
-            <Link to="/booking">Booking</Link>
-            <Link to="/documents">SOP & Manuals</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/collaboration">Collaboration</Link>
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+
+            <NavLink to="/equipment">
+              Equipment
+            </NavLink>
+
+            <NavLink to="/laboratories">
+              Laboratories
+            </NavLink>
+
+            <NavLink to="/software">
+              Software
+            </NavLink>
+
+            <NavLink to="/booking">
+              Booking
+            </NavLink>
+
+            <NavLink to="/documents">
+              SOP & Manuals
+            </NavLink>
+
+            <NavLink to="/services">
+              Services
+            </NavLink>
+
+            <NavLink to="/collaboration">
+              Collaboration
+            </NavLink>
           </nav>
 
           {!user ? (
@@ -124,6 +148,7 @@ function Navbar() {
             </Link>
           ) : (
             <div className="navbar-actions">
+
               {/* Notification Button */}
               <div className="notification-container">
                 <button
@@ -193,9 +218,7 @@ function Navbar() {
                           <div
                             key={notification.id}
                             className={`notification-item ${
-                              !notification.isRead
-                                ? "unread"
-                                : ""
+                              !notification.isRead ? "unread" : ""
                             }`}
                             onClick={() =>
                               handleNotificationClick(notification)

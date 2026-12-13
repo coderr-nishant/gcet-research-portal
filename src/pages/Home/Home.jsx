@@ -1,4 +1,7 @@
+
+import { Link } from "react-router-dom";
 import "./Home.css";
+
 import {
   Microscope,
   Building2,
@@ -61,22 +64,26 @@ function Home() {
     {
       icon: <Search size={20} />,
       title: "Find Equipment",
-      description: "Search research equipment"
+      description: "Search research equipment",
+      link: "/equipment"
     },
     {
       icon: <CalendarDays size={20} />,
       title: "Request Booking",
-      description: "Request facility access"
+      description: "Request facility access",
+      link: "/booking"
     },
     {
       icon: <FileText size={20} />,
       title: "View Documents",
-      description: "Read SOPs and manuals"
+      description: "Read SOPs and manuals",
+      link: "/documents"
     },
     {
       icon: <Wrench size={20} />,
       title: "Raise Service Request",
-      description: "Report equipment issues"
+      description: "Report equipment issues",
+      link: "/services"
     }
   ];
 
@@ -102,13 +109,13 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="/equipment" className="hero-primary-btn">
+            <Link to="/equipment" className="hero-primary-btn">
               Browse Equipment <ArrowRight size={18} />
-            </a>
+            </Link>
 
-            <a href="/laboratories" className="hero-secondary-btn">
+            <Link to="/laboratories" className="hero-secondary-btn">
               Explore Laboratories
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -134,7 +141,11 @@ function Home() {
 
         <div className="features-grid">
           {features.map((feature, index) => (
-            <a href={feature.link} className="feature-card" key={index}>
+            <Link
+              to={feature.link}
+              className="feature-card"
+              key={index}
+            >
               <div className="feature-icon">
                 {feature.icon}
               </div>
@@ -146,7 +157,7 @@ function Home() {
               <span className="feature-link">
                 Explore <ArrowRight size={16} />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -166,7 +177,15 @@ function Home() {
 
           <div className="quick-grid">
             {quickLinks.map((item, index) => (
-              <div className="quick-card" key={index}>
+              <Link
+                to={item.link}
+                className="quick-card"
+                key={index}
+                style={{
+                  textDecoration: "none",
+                  color: "inherit"
+                }}
+              >
                 <div className="quick-icon">
                   {item.icon}
                 </div>
@@ -177,7 +196,7 @@ function Home() {
                 </div>
 
                 <ArrowRight size={18} className="quick-arrow" />
-              </div>
+              </Link>
             ))}
           </div>
         </div>
